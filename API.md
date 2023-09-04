@@ -34,13 +34,19 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 | [**dict_to_quests**](#void-dict_to_questsdict-dictionary-quests-arrayquest)**(dict:** [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), **quests:** [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**])** | **void** |
 | [**serialize_quests**](#dictionary-serialize_questspool-string)**(pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)** | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) |
 
+### Signals
+| signal | description |
+| ------ | ----------- |
+| quest_accepted(quest: [Quest](#quest)) | Emitted when a quest gets moved to the ActivePool |
+| quest_completed(quest: [Quest](#quest)) | Emitted when a quest gets moved to the CompletedPool |
+| new_available_quest(quest: [Quest](#quest)) | Emitted when a quest gets added to the AvailablePool |
 
 --------------
 ### _[Quest](#quest)_ **start_quest(quest:** [Quest](#quest)**)**
 > Starts a given quest by calling its [start()]() method and moving it from the available pool to the active pool.<br><br>
 > Can be called even if the quest is not in the available pool.<br>
 > If the quest is already in the active pool or in the complete pool, it won't do nothing and returns back the quest.<br><br>
-> It also emits the [quest_accepted signal]()
+> It also emits the [quest_accepted signal](#signals)
 
 ### _[Quest](#quest)_ **complete_quest(quest:** [Quest](#quest)**)**
 > Stops a given quest by calling its [complete()]() method and moving it from the active pool to the completed pool.<br><br>
@@ -48,11 +54,11 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 >
 > **If the [objective_completed]() property of the quest is not set to true when the complete() method gets called, it will not mark the quest as completed and instead return back the quest object.**
 >
-> It also emits the [quest_completed signal]()
+> It also emits the [quest_completed signal](#signals)
 
 ### _void_ **mark_quest_as_available(quest:** [Quest](#quest)**)**
 > Adds a quest to the available pool if not already present in any of the [default pools](#properties)<br>
-> It also emits the [new_available_quest signal]()
+> It also emits the [new_available_quest signal](#signals)
 
 ### _[Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**]**_ **get_available_quests()**
 > Returns all quests in the available pool
@@ -115,3 +121,39 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 --------------
 
 ## `Quest`
+
+### Description
+
+Base class for all Quest resources.<br>
+By itself it does nothing other than provide a simple API to make quests.<br><br>
+
+To make a custom quest make a script that inherits `Quest` and implement your own logic, then create a Resource of the type of your custom quest.<br>
+**Note: you should implement the start() and complete() methods and set the `objective_completed` property to true to make the quest completable.**
+
+
+
+### Properties
+
+(These are the default properties that every quest resource share. You can add your custom properties in a custom quest resource.)
+
+| Name           | Type        | Description |
+| ---------------| ------------| ------------|
+| `id`           | [int](https://docs.godotengine.org/en/stable/classes/class_int.html) | Unique Identifier for a quest |
+| `quest_name`   | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | The name of a quest |
+| `quest_description` | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | Description of the quest |
+| `quest_objective` | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | Description of the objective of the quest |
+| `objective_completed` **_= false_** | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) | Tracks the progress of the quest.<br>If it's false, the quest can't be moved to the CompletedPool | 
+
+### Methods
+
+| Name | Return Type |
+| ---- | ----------- |
+| [**start**](#void-start)**()** | **void** |
+| [**complete**](#void-complete)**()** | **void |
+
+--------------
+
+### _void_ **start()**
+> Gets called after [start_quest](#quest-start_questquest-quest) 
+### _void_ **complete()**
+> Gets called after [complete_quest](#quest-complete_questquest-quest) only if `objective_completed` is set to `true`
