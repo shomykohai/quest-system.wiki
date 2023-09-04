@@ -5,8 +5,8 @@
 **How to install**  
 › [How to install the addon](https://github.com/ShomyKohai/quest-system/wiki/How-to-install-the-addon)
 
-**Usage**
+**Usage**  
 › 
 
 **API**  
-›
+› [API](https://github.com/ShomyKohai/quest-system/wiki/API)
