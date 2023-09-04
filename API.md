@@ -19,7 +19,7 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 
 | Name | Return Type |
 | ---- | ----------- |
-| [**start_quest**](#start_quest)**(quest:** [Quest](#quest)**)** | [Quest](#quest) |
+| [**start_quest**](#quest-start_questquest-quest)**(quest:** [Quest](#quest)**)** | [Quest](#quest) |
 | [**complete_quest**]()**(quest:** [Quest](#quest)**)** | [Quest](#quest) |
 | [**mark_quest_as_available**]()**(quest:** [Quest](#quest)**)** | **void** |
 | [**get_available_quests**]()**()** | [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**]** |
@@ -28,7 +28,7 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 | [**is_quest_active**]()**(quest:** [Quest](#quest)**)** | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) |
 | [**is_quest_completed**]()**(quest:** [Quest](#quest)**)** | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) |
 | [**call_quest_method**]()**(quest_id:** [int](https://docs.godotengine.org/en/stable/classes/class_int.html), **method:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html),  **args:** [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**)** | **void** |
-| [**add_new_pool**]()**(pool_path:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html), **pool_path:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)** | **void** |
+| [**add_new_pool**]()**(pool_path:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html), **pool_name:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)** | **void** |
 | [**move_quest_to_pool**]()**(quest:** [Quest](#quest), **old_pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html), **new_pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)** | [Quest](#quest) |
 | [**quests_as_dict**]()**()** | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) |
 | [**dict_to_quests**]()**(dict:** [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), **quests:** [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**])** | **void** |
@@ -36,10 +36,82 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 
 
 --------------
-### [Quest](#quest) **start_quest(quest:** [Quest](#quest)**)**
-### [Quest](#quest) **complete_quest(quest:** [Quest](#quest)**)**
-### **void** **mark_quest_as_available(quest:** [Quest](#quest)**)**
-### [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**]** **get_available_quests()**
+### _[Quest](#quest)_ **start_quest(quest:** [Quest](#quest)**)**
+> Starts a given quest by calling its [start()]() method and moving it from the available pool to the active pool.<br><br>
+> Can be called even if the quest is not in the available pool.<br>
+> If the quest is already in the active pool or in the complete pool, it won't do nothing and returns back the quest.<br><br>
+> It also emits the [quest_accepted signal]()
+
+### _[Quest](#quest)_ **complete_quest(quest:** [Quest](#quest)**)**
+> Stops a given quest by calling its [complete()]() method and moving it from the active pool to the completed pool.<br><br>
+> If the quest is not in the active pool, it won't do nothing and returns back the quest.<br><br>
+>
+> **If the [objective_completed]() property of the quest is not set to true when the complete() method gets called, it will not mark the quest as completed and instead return back the quest object.**
+>
+> It also emits the [quest_completed signal]()
+
+### _void_ **mark_quest_as_available(quest:** [Quest](#quest)**)**
+> Adds a quest to the available pool if not already present in any of the [default pools](#properties)<br>
+> It also emits the [new_available_quest signal]()
+
+### _[Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**]**_ **get_available_quests()**
+> Returns all quests in the available pool
+
+### _[Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**]**_ **get_active_quests()**
+> Returns all quests in the active pool
+
+### _[bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)_ **is_quest_available(quest:** [Quest](#quest)**)**
+> Checks if the given quest is inside the avaiable pool. Returns `true` if the quest is found.
+
+### _[bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)_ **is_quest_active(quest:** [Quest](#quest)**)**
+> Checks if the given quest is inside the active pool. Returns `true` if the quest is found.
+
+### _[bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)_ **is_quest_completed(quest:** [Quest](#quest)**)**
+> Checks if the given quest is inside the completed pool. Returns `true` if the quest is found.
+
+### _void_ **call_quest_method(quest_id:** [int](https://docs.godotengine.org/en/stable/classes/class_int.html), **method:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html),  **args:** [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**)**
+> Calls any given method inside a specific quest without having to have a direct reference to the Quest Resource.<br>
+> You will need to provide the ID of the quest and the method name.<br>
+> You can also provide additional arguments to the function.<br>
+> If the quest is not found, it won't do anything.
+> Internally the [`callv`](https://docs.godotengine.org/it/stable/classes/class_object.html#class-object-method-callv) function gets used
+
+### _void_ **add_new_pool(pool_path:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html), **pool_name:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)**
+> Adds a custom quest pool.<br>
+> You'll need to reference the path of a Script that inherits [BaseQuestPool]() for `pool_path` and give the pool a name.
+
+### _[Quest](#quest)_ **move_quest_to_pool(quest:** [Quest](#quest), **old_pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html), **new_pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)**
+> Forcefully move a quest from a pool to another
+
+### _[Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)_ **quests_as_dict()**
+> Returns a dictionary with all the quest pools and their respectively quests referenced by their id.
+> ```json
+> {
+>    "available": [5],
+>    "active": [1, 2, 3],
+>    "completed": [4],
+> }
+> ```
+>
+### _void_ **dict_to_quests(dict:** [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), **quests:** [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**])**
+> Loads back into the pools the given quest resources based on a dictionary as the one that [quest_as_dict()](#dictionary-quests_as_dict) returns.<br>
+> If a pool in the dictionary is not present in the QuestSystem children, it gets skipped.
+
+### _[Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)_ **serialize_quests(pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)**
+> Serialize all the properties of the quests of a pool and returns them as a dictionary.<br>
+> ```json
+> { 
+>    "1": 
+>    { 
+>          "quest_name": "Test Quest",
+>          "quest_description": "This is the description of the test quest.",
+>          "quest_objective": "Nothing.",
+>          "objective_completed": false
+>    }
+> }
+> ```
+>
+> If a quest has custom properties they will also get serialized.
 --------------
 
 ## `Quest`
