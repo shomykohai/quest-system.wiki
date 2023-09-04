@@ -19,7 +19,7 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 
 | Name | Return Type |
 | ---- | ----------- |
-| [**start_quest**]()**(quest:** [Quest]()**)** | [Quest]() |
+| [**start_quest**]()**(quest:** [Quest](#quest)**)** | [Quest]() |
 | [**complete_quest**]()**(quest:** [Quest]()**)** | [Quest]() |
 | [**mark_quest_as_available**]()**(quest:** [Quest]()**)** | **void** |
 | [**get_available_quests**]()**()** | [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest]()**]** |
@@ -35,9 +35,10 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 | [**serialize_quests**]()**(pool:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html)**)** | [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) |
 
 
+--------------
+**start_quest**
 
 
+--------------
 
-
-
- 
+## `Quest`
