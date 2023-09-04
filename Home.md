@@ -1,1 +1,1 @@
-Welcome to the quest-system wiki!
+This is the QuestSystem addon wiki.
