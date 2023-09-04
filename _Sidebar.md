@@ -1,4 +1,4 @@
-Home
-How to install
-Usage
-API
+* Home
+* How to install
+* Usage
+* API
