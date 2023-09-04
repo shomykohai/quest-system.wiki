@@ -11,9 +11,9 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 
 | Name           | Type        | Description |
 | ---------------| ------------| ------------| 
-| `available`    | [AvailableQuestPool]()| Reference to the default "available pool" |
-| `active`    | [ActiveQuestPool]()| Reference to the default "active pool" |
-| `completed`    | [CompletedQuestPool]()| Reference to the default "completed pool" |
+| `available`    | [AvailableQuestPool](#availablequestpool)| Reference to the default "available pool" |
+| `active`    | [ActiveQuestPool](#activequestpool)| Reference to the default "active pool" |
+| `completed`    | [CompletedQuestPool](#completedquestpool)| Reference to the default "completed pool" |
 
 ### Methods
 
@@ -76,7 +76,7 @@ It handles all the [quest pools] and also provide helpers to add more pools or m
 > Checks if the given quest is inside the completed pool. Returns `true` if the quest is found.
 
 #### _void_ **call_quest_method(quest_id:** [int](https://docs.godotengine.org/en/stable/classes/class_int.html), **method:** [String](https://docs.godotengine.org/en/stable/classes/class_string.html),  **args:** [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**)**
-> Calls any given method inside a specific quest without having to have a direct reference to the Quest Resource.<br>
+> Calls any given method inside a specific quest without the need to have a direct reference to the Quest Resource.<br>
 > You will need to provide the ID of the quest and the method name.<br>
 > You can also provide additional arguments to the function.<br>
 > If the quest is not found, it won't do anything.
@@ -157,3 +157,68 @@ To make a custom quest make a script that inherits `Quest` and implement your ow
 > Gets called after [start_quest](#quest-start_questquest-quest) 
 #### _void_ **complete()**
 > Gets called after [complete_quest](#quest-complete_questquest-quest) only if `objective_completed` is set to `true`
+
+--------------
+
+## `BaseQuestPool`**(_pool_name:_** [`String`](https://docs.godotengine.org/en/stable/classes/class_string.html)**)**
+
+### Description
+
+Base class for all quest pools.<br>
+Inherit this class to make a custom pool with your own logic.<br>
+You need to pass a name to give to the pool in the constructor of the class.
+
+### Properties
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| quests | [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)**[**[Quest](#quest)**]** | An array of all the quests in the pool |
+
+
+### Methods
+
+| Name | Return Type |
+| ---- | ----------- |
+| [**add_quest**](#quest-add_questquest-quest)**(quest:** [Quest](#quest)**)** | [Quest](#quest) |
+| [**remove_quest**](#quest-remove_questquest-quest)**(quest:** [Quest](#quest)**)** | [Quest](#quest) |
+| [**get_quest_from_id**](#quest-get_quest_from_idid-int)**(id:** [int](https://docs.godotengine.org/en/stable/classes/class_int.html)**)** | [Quest](#quest) |
+| [**is_quest_inside**](#bool-is_quest_insidequest-quest)**(quest:** [Quest](#quest)**)** | [bool](https://docs.godotengine.org/en/stable/classes/class_bool.html) |
+
+--------------
+
+#### _[Quest](#quest)_ **add_quest(quest:** [Quest](#quest)**)**
+> Adds a quest resource into the quests array
+#### _[Quest](#quest)_ **remove_quest(quest:** [Quest](#quest)**)**
+> Removes a quest resource into the quests array
+#### _[Quest](#quest)_ **get_quest_from_id(id:** [int](https://docs.godotengine.org/en/stable/classes/class_int.html)**)**
+> Returns a quest with the corresponding id.<br>
+> If no quest gets found, `null` is returned instead
+#### _[bool](https://docs.godotengine.org/en/stable/classes/class_bool.html)_ **is_quest_inside(quest:** [Quest](#quest)**)**
+> Returns `true` if a given quest is inside the pool.
+
+--------------
+
+## `AvailableQuestPool`
+
+### Description
+
+Container for all available quests.
+Inherits [BaseQuestPool](#basequestpoolpool_name-string)
+
+--------------
+
+## `ActiveQuestPool`
+
+### Description
+
+Container for all active quests.
+Inherits [BaseQuestPool](#basequestpoolpool_name-string)
+
+--------------
+
+## `CompletedQuestPool`
+
+### Description
+
+Container for all completed quests.
+Inherits [BaseQuestPool](#basequestpoolpool_name-string)
