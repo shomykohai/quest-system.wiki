@@ -1,5 +1,3 @@
-# How to install the addon?
-
 ## Prerequisites
 
 * [Godot 4](https://godotengine.org/) 
