@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> QuestSystem documentation moved to [shomy.is-a.dev/quest-system](https://shomy.is-a.dev/quest-system)
+
 This is the QuestSystem addon wiki.
 
 Available Wikis
